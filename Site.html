@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save Oak Grove Elementary — The Research Case</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --cream: #ede8db;
+    --accent: #c8392b;
+    --green: #2c6e49;
+    --amber: #d4820a;
+    --blue: #1a56c4;
+    --muted: #7a7469;
+    --border: #ccc4b4;
+    --oak: #5a7a3a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+
+/* ── ALERT BANNER ── */
+.alert-banner {
+background: var(–accent);
+color: #fff;
+text-align: center;
+padding: 12px 24px;
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+.alert-banner a { color: #fff; text-decoration: underline; }
+
+/* ── HEADER ── */
+header {
+position: relative;
+padding: 72px 48px 56px;
+background: var(–ink);
+color: var(–paper);
+overflow: hidden;
+}
+header::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.012) 40px, rgba(255,255,255,0.012) 41px);
+}
+.oak-leaf {
+position: absolute;
+right: 60px;
+top: 50%;
+transform: translateY(-50%);
+font-size: 160px;
+opacity: 0.05;
+line-height: 1;
+}
+.kicker {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–accent);
+margin-bottom: 18px;
+opacity: 0;
+animation: fadeUp 0.6s ease 0.1s forwards;
+}
+h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+font-weight: 900;
+line-height: 1.06;
+max-width: 780px;
+margin-bottom: 24px;
+opacity: 0;
+animation: fadeUp 0.7s ease 0.25s forwards;
+}
+h1 em { font-style: italic; color: #a8d08d; }
+.subtitle {
+font-size: 1.05rem;
+font-weight: 300;
+color: rgba(245,240,232,0.62);
+max-width: 600px;
+line-height: 1.72;
+opacity: 0;
+animation: fadeUp 0.7s ease 0.4s forwards;
+}
+.header-stats {
+display: flex;
+gap: 0;
+margin-top: 48px;
+padding-top: 32px;
+border-top: 1px solid rgba(255,255,255,0.1);
+opacity: 0;
+animation: fadeUp 0.7s ease 0.55s forwards;
+flex-wrap: wrap;
+}
+.stat {
+padding: 0 40px 0 0;
+margin-right: 40px;
+border-right: 1px solid rgba(255,255,255,0.12);
+}
+.stat:last-child { border-right: none; }
+.stat-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 2rem;
+font-weight: 900;
+color: #a8d08d;
+line-height: 1;
+margin-bottom: 4px;
+}
+.stat-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: rgba(245,240,232,0.4);
+}
+.btn-primary {
+display: inline-block;
+background: var(–accent);
+color: #fff;
+padding: 12px 28px;
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+text-decoration: none;
+border: none;
+cursor: pointer;
+transition: background 0.2s;
+white-space: nowrap;
+}
+.btn-primary:hover { background: #a82f24; }
+.btn-secondary {
+display: inline-block;
+border: 1.5px solid var(–ink);
+color: var(–ink);
+padding: 11px 28px;
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+text-decoration: none;
+transition: all 0.2s;
+}
+.btn-secondary:hover { background: var(–ink); color: var(–paper); }
+
+/* ── VERDICT ── */
+.verdict {
+background: var(–oak);
+color: #fff;
+padding: 20px 48px;
+display: flex;
+align-items: center;
+gap: 18px;
+flex-wrap: wrap;
+}
+.verdict-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+background: rgba(0,0,0,0.2);
+padding: 4px 10px;
+white-space: nowrap;
+}
+.verdict-text {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.08rem;
+font-style: italic;
+font-weight: 700;
+}
+
+/* ── NAV ── */
+main { max-width: 1160px; margin: 0 auto; padding: 0 48px 100px; }
+.section-nav {
+display: flex;
+border-bottom: 2px solid var(–ink);
+margin-bottom: 0;
+position: sticky;
+top: 0;
+background: var(–paper);
+z-index: 50;
+overflow-x: auto;
+scrollbar-width: none;
+}
+.section-nav::-webkit-scrollbar { display: none; }
+.nav-tab {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 16px 22px;
+cursor: pointer;
+border: none;
+background: none;
+color: var(–muted);
+border-bottom: 3px solid transparent;
+margin-bottom: -2px;
+transition: all 0.2s;
+white-space: nowrap;
+}
+.nav-tab:hover { color: var(–ink); }
+.nav-tab.active { color: var(–ink); border-bottom-color: var(–ink); }
+
+/* ── SECTIONS ── */
+.section-block { padding: 56px 0; border-bottom: 1px solid var(–border); }
+.section-block:last-child { border-bottom: none; }
+.section-number {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 8px;
+}
+.section-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.9rem;
+font-weight: 700;
+margin-bottom: 32px;
+line-height: 1.2;
+}
+.section-intro {
+font-size: 1rem;
+line-height: 1.78;
+color: #3a3832;
+max-width: 700px;
+font-weight: 300;
+margin-bottom: 36px;
+}
+
+/* ── CLAIM vs EVIDENCE ── */
+.claim-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+background: var(–border);
+border: 2px solid var(–ink);
+margin-bottom: 40px;
+}
+.claim-col {
+background: var(–paper);
+padding: 32px;
+}
+.claim-col.district { background: #fdf4f3; }
+.claim-col.evidence { background: #f2f7f4; }
+.col-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+margin-bottom: 18px;
+padding-bottom: 10px;
+border-bottom: 2px solid currentColor;
+}
+.district .col-label { color: var(–accent); border-color: var(–accent); }
+.evidence .col-label { color: var(–green); border-color: var(–green); }
+.claim-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(–border); font-size: 0.92rem; line-height: 1.65; }
+.claim-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.claim-item strong { display: block; margin-bottom: 4px; font-size: 0.85rem; }
+.district .claim-item strong { color: var(–accent); }
+.evidence .claim-item strong { color: var(–green); }
+
+/* ── OGE PROFILE ── */
+.oge-profile {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+gap: 2px;
+background: var(–border);
+border: 2px solid var(–ink);
+margin-bottom: 40px;
+}
+.profile-stat {
+background: var(–paper);
+padding: 28px 24px;
+text-align: center;
+}
+.profile-stat:first-child { background: var(–ink); color: var(–paper); }
+.p-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 2.2rem;
+font-weight: 900;
+color: var(–oak);
+line-height: 1;
+margin-bottom: 6px;
+}
+.profile-stat:first-child .p-num { color: #a8d08d; }
+.p-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–muted);
+}
+.profile-stat:first-child .p-label { color: rgba(245,240,232,0.4); }
+
+/* ── PROCESS PROBLEMS ── */
+.process-list { display: flex; flex-direction: column; gap: 2px; }
+.process-row {
+display: grid;
+grid-template-columns: 220px 1fr;
+background: var(–border);
+gap: 2px;
+}
+.process-label {
+background: var(–cream);
+padding: 22px 24px;
+font-family: ‘Playfair Display’, serif;
+font-size: 0.95rem;
+font-weight: 700;
+display: flex;
+align-items: flex-start;
+line-height: 1.4;
+}
+.process-detail {
+background: var(–paper);
+padding: 22px 24px;
+font-size: 0.9rem;
+line-height: 1.68;
+color: #3a3832;
+font-weight: 300;
+}
+.process-detail em { color: var(–accent); font-style: normal; font-weight: 500; }
+
+/* ── STUDIES ── */
+.studies-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+gap: 2px;
+background: var(–border);
+border: 2px solid var(–ink);
+margin-bottom: 32px;
+}
+.study-card {
+background: var(–paper);
+padding: 28px;
+cursor: pointer;
+transition: background 0.2s;
+position: relative;
+}
+.study-card:hover { background: var(–cream); }
+.study-card.expanded { background: var(–ink); color: var(–paper); }
+.study-tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 9px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+padding: 3px 8px;
+display: inline-block;
+margin-bottom: 12px;
+}
+.tag-negative { background: #fde8e6; color: var(–accent); }
+.tag-neutral  { background: #e8f0fe; color: var(–blue); }
+.tag-mixed    { background: #fef3e2; color: var(–amber); }
+.tag-positive { background: #e6f4ec; color: var(–green); }
+.study-card.expanded .study-tag { opacity: 0.75; }
+.study-title { font-family: ‘Playfair Display’, serif; font-size: 1rem; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.study-location { font-family: ‘DM Mono’, monospace; font-size: 9px; color: var(–muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+.study-card.expanded .study-location { color: rgba(245,240,232,0.45); }
+.study-finding { font-size: 0.88rem; line-height: 1.65; display: none; font-weight: 300; }
+.study-card.expanded .study-finding { display: block; color: rgba(245,240,232,0.78); }
+.study-toggle { position: absolute; top: 28px; right: 28px; width: 26px; height: 26px; border: 1.5px solid currentColor; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; opacity: 0.35; transition: all 0.2s; }
+.study-card:hover .study-toggle { opacity: 0.7; }
+.study-card.expanded .study-toggle { opacity: 1; transform: rotate(45deg); }
+.study-link { display: inline-flex; align-items: center; gap: 5px; font-family: ‘DM Mono’, monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(–accent); text-decoration: none; margin-top: 14px; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.study-link:hover { border-bottom-color: var(–accent); }
+.study-card.expanded .study-link { color: rgba(245,240,232,0.55); }
+.study-card.expanded .study-link:hover { color: var(–paper); border-bottom-color: var(–paper); }
+
+/* ── PULL QUOTE ── */
+.pull-quote { padding: 40px 44px; border-left: 5px solid var(–ink); margin: 36px 0; background: var(–cream); }
+.pull-quote p { font-family: ‘Playfair Display’, serif; font-size: 1.28rem; font-style: italic; line-height: 1.6; margin-bottom: 14px; }
+.pull-quote cite { font-family: ‘DM Mono’, monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(–muted); font-style: normal; }
+
+/* ── QUESTIONS ── */
+.questions-list { display: flex; flex-direction: column; gap: 2px; }
+.question-item { display: grid; grid-template-columns: 52px 1fr; border: 2px solid transparent; transition: all 0.2s; }
+.question-item:hover { border-color: var(–ink); }
+.q-number { background: var(–ink); color: var(–paper); display: flex; align-items: center; justify-content: center; font-family: ‘Playfair Display’, serif; font-size: 1.3rem; font-weight: 700; font-style: italic; }
+.q-content { background: var(–cream); padding: 22px 26px; transition: background 0.2s; }
+.question-item:hover .q-content { background: var(–paper); }
+.q-text { font-size: 0.95rem; font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
+.q-note { font-size: 0.82rem; color: var(–muted); line-height: 1.6; font-weight: 300; font-style: italic; }
+
+/* ── ACTION ── */
+.action-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+gap: 2px;
+background: var(–border);
+border: 2px solid var(–ink);
+margin-bottom: 32px;
+}
+.action-card { background: var(–paper); padding: 28px; }
+.action-card.primary { background: var(–ink); color: var(–paper); }
+.action-num { font-family: ‘Playfair Display’, serif; font-size: 2.5rem; font-weight: 900; font-style: italic; color: var(–border); line-height: 1; margin-bottom: 12px; }
+.action-card.primary .action-num { color: rgba(255,255,255,0.12); }
+.action-title { font-family: ‘Playfair Display’, serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+.action-desc { font-size: 0.88rem; line-height: 1.65; color: #3a3832; font-weight: 300; margin-bottom: 16px; }
+.action-card.primary .action-desc { color: rgba(245,240,232,0.65); }
+.action-detail { font-family: ‘DM Mono’, monospace; font-size: 10px; letter-spacing: 0.08em; color: var(–muted); line-height: 1.6; }
+.action-card.primary .action-detail { color: rgba(245,240,232,0.4); }
+
+/* ── TIMELINE ── */
+.timeline { display: flex; flex-direction: column; gap: 0; border: 2px solid var(–ink); }
+.timeline-row { display: grid; grid-template-columns: 160px 1fr; border-bottom: 1px solid var(–border); }
+.timeline-row:last-child { border-bottom: none; }
+.timeline-date { background: var(–cream); padding: 20px 22px; font-family: ‘DM Mono’, monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(–muted); display: flex; align-items: center; border-right: 1px solid var(–border); }
+.timeline-event { background: var(–paper); padding: 20px 22px; font-size: 0.9rem; line-height: 1.6; display: flex; align-items: center; }
+.timeline-row.upcoming .timeline-date { background: var(–accent); color: #fff; }
+.timeline-row.upcoming .timeline-event { background: #fdf4f3; font-weight: 500; }
+.timeline-row.done .timeline-date { color: #aaa; }
+.timeline-row.done .timeline-event { color: #888; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 720px) {
+header { padding: 48px 24px 40px; }
+main { padding: 0 24px 80px; }
+.verdict { padding: 16px 24px; }
+.claim-grid { grid-template-columns: 1fr; }
+.process-row { grid-template-columns: 1fr; }
+.process-label { border-bottom: 1px solid var(–border); }
+.timeline-row { grid-template-columns: 120px 1fr; }
+.stat { padding: 0 20px 0 0; margin-right: 20px; margin-bottom: 16px; }
+.oak-leaf { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="alert-banner">
+  ⚠ New closure scenarios released today, March 20 · SAP Press Conference 10am · <a href="https://www.decaturish.com/schools/dekalb-county-schools-makes-changes-to-closure-list/article_cd73e84b-bb67-4c1c-b805-c79c3d36df26.html" target="_blank">Read the changes →</a>
+</div>
+
+<header>
+  <div class="oak-leaf">🌳</div>
+  <div class="kicker">DeKalb County School District · Student Assignment Project</div>
+  <h1>The Case to Keep<br><em>Oak Grove Elementary</em><br>Open</h1>
+  <p class="subtitle">DeKalb's SAP process proposes closing OGE and merging students into neighboring schools. Five peer-reviewed studies show why the "improved outcomes" claim doesn't hold up — and what questions the community should demand answers to before the April 20th board vote.</p>
+  <div class="header-stats">
+    <div class="stat">
+      <div class="stat-num">#47</div>
+      <div class="stat-label">in Georgia (of 1,244)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">#6</div>
+      <div class="stat-label">in DeKalb (of 83)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">150+</div>
+      <div class="stat-label">parents in community group</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2,800</div>
+      <div class="stat-label">survey responses submitted</div>
+    </div>
+  </div>
+</header>
+
+</div>
+
+<div class="verdict">
+  <span class="verdict-label">Research Verdict</span>
+  <span class="verdict-text">Peer-reviewed research finds school consolidation rarely improves outcomes. Physical closures consistently produce measurable academic decline — especially in high-performing schools like OGE.</span>
+</div>
+
+<main>
+  <nav class="section-nav" id="sectionNav">
+    <button class="nav-tab active" data-target="case">OGE's Case</button>
+    <button class="nav-tab" data-target="process">Process Problems</button>
+    <button class="nav-tab" data-target="research">The Research</button>
+    <button class="nav-tab" data-target="action">Take Action</button>
+  </nav>
+
+  <!-- ── SECTION 1: OGE'S CASE ── -->
+
+  <section class="section-block reveal" id="case">
+    <div class="section-number">Section 01</div>
+    <h2 class="section-title">Oak Grove's Case</h2>
+    <p class="section-intro">DeKalb's SAP claims closing OGE is about fiscal responsibility and improving student outcomes. The research and OGE's own data tell a different story.</p>
+
+```
+<!-- VIDEO -->
+<div class="reveal" style="margin-bottom:40px;">
+  <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Hear From the Students</div>
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:2px solid var(--ink);background:#000;">
+    <iframe
+      src="https://www.youtube.com/embed/6KBCxBGua9I"
+      title="Oak Grove Elementary students speak out"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      style="position:absolute;top:0;left:0;width:100%;height:100%;">
+    </iframe>
+  </div>
+  <div style="font-size:0.82rem;color:var(--muted);margin-top:10px;font-style:italic;">OGE students and community members speak at the DeKalb Board of Education meeting, March 2026.</div>
+</div>
+
+<!-- FACEBOOK CTA -->
+<div class="reveal" style="background:var(--ink);color:var(--paper);padding:28px 32px;display:flex;align-items:center;gap:28px;margin-bottom:40px;flex-wrap:wrap;">
+  <div style="flex:1;min-width:200px;">
+    <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:8px;">Join the Community</div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:6px;">Follow the Fight on Facebook</div>
+    <div style="font-size:0.88rem;font-weight:300;color:rgba(245,240,232,0.65);line-height:1.6;">150+ parents organizing in real time. Stay updated on meetings, actions, and the latest from DeKalb's SAP process.</div>
+  </div>
+  <a href="https://www.facebook.com/share/p/1DdGcEVpJi/?mibextid=wwXIfr" target="_blank" class="btn-primary" style="white-space:nowrap;">Join on Facebook →</a>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:16px;">OGE by the Numbers</h3>
+<div class="oge-profile reveal">
+  <div class="profile-stat">
+    <div class="p-num">#47</div>
+    <div class="p-label">in Georgia out of 1,244 schools</div>
+  </div>
+  <div class="profile-stat">
+    <div class="p-num">#6</div>
+    <div class="p-label">in DeKalb County out of 83</div>
+  </div>
+  <div class="profile-stat">
+    <div class="p-num">#4</div>
+    <div class="p-label">non-charter public school in DeKalb</div>
+  </div>
+  <div class="profile-stat">
+    <div class="p-num">Top 4%</div>
+    <div class="p-label">statewide ranking</div>
+  </div>
+</div>
+
+<div class="pull-quote reveal">
+  <p>"I bet we're number 1 out of non-charter public schools."</p>
+  <cite>— OGE parent, after reviewing US News rankings, March 2026</cite>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:16px; margin-top:36px;">What the District Claims vs. What the Evidence Shows</h3>
+<div class="claim-grid reveal">
+  <div class="claim-col district">
+    <div class="col-label">District's Claims (SAP / HPM)</div>
+    <div class="claim-item">
+      <strong>🔴 "Consolidation improves student outcomes"</strong>
+      The district's Student Assignment Project, led by consulting firm HPM, argues that merging schools leads to better educational results.
+    </div>
+    <div class="claim-item">
+      <strong>🔴 "This will save the district money"</strong>
+      HPM projects financial savings from closing underutilized buildings and consolidating operations.
+    </div>
+    <div class="claim-item">
+      <strong>🔴 "Buildings will be reconfigured, not closed"</strong>
+      The district has stated buildings won't simply shut — they'll be repurposed or reconfigured.
+    </div>
+  </div>
+  <div class="claim-col evidence">
+    <div class="col-label">What Peer-Reviewed Research Finds</div>
+    <div class="claim-item">
+      <strong>🟢 5 major studies: null to negative academic impact</strong>
+      Research in Arkansas, Denmark, Mississippi, Puerto Rico, and North Carolina shows consolidation produces no academic benefit — and physical closures consistently lower test scores.
+    </div>
+    <div class="claim-item">
+      <strong>🟢 Costs spike for up to 10 years before falling</strong>
+      Per-pupil costs increase at the time of consolidation and take roughly a decade to decline. If buildings aren't fully closed, savings projections are even more uncertain.
+    </div>
+    <div class="claim-item">
+      <strong>🟢 "Reconfigured" buildings undercut the financial case</strong>
+      As parents have noted, if buildings remain open under new configurations, the projected savings don't materialize. The district's own framing contradicts its financial argument.
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ── SECTION 2: PROCESS ── -->
+
+  <section class="section-block reveal" id="process">
+    <div class="section-number">Section 02</div>
+    <h2 class="section-title">Why the SAP Process Is Broken</h2>
+    <p class="section-intro">Beyond the research on outcomes, the community has identified serious problems with how this process is being run — problems that parallel what happened in Austin, TX and other districts where HPM was involved.</p>
+
+```
+<div class="process-list reveal">
+  <div class="process-row">
+    <div class="process-label">A Construction Firm Is Leading This</div>
+    <div class="process-detail">HPM — the firm running the SAP — is a construction and facilities management company, not an education outcomes firm. As one parent put it: <em>"It's like letting a medical device salesman decide how a surgeon should perform surgery."</em> HPM's consultant Tracy Richter led this same process in Austin, TX, where parents were given minimal time to respond and high-performing schools were targeted. Richter allegedly taught for 3 years before spending 20 years as a school district consultant in "over 1,000" districts.</div>
+  </div>
+  <div class="process-row">
+    <div class="process-label">Conflict of Interest Concerns</div>
+    <div class="process-detail">HPM holds the district's bond management contract in addition to the SAP consulting contract. Parents have flagged the possibility of HPM <em>consulting, managing, AND financing</em> DeKalb's plan — a significant conflict. HPM's contract for the SAP started June 2025, with transition work from January 2025. Richter has also been a former DeKalb Area Superintendent before joining HPM.</div>
+  </div>
+  <div class="process-row">
+    <div class="process-label">Community Given No Real Input</div>
+    <div class="process-detail">Nearly <em>2,800 survey responses</em> were submitted — with overwhelming opposition to closures on grounds of community identity, student well-being, and lack of boundary maps. The district's own update acknowledges "significant concerns" — yet no schools have been removed from the closure list. Round 2 scenarios were released today without removing any schools.</div>
+  </div>
+  <div class="process-row">
+    <div class="process-label">Board Members Blocking Public Comment</div>
+    <div class="process-detail">Parents have documented board members periodically disabling comments on their official social media pages and blocking individual community members. The community believes <em>limiting public comments on official channels may be illegal</em> and has flagged it for reporting.</div>
+  </div>
+  <div class="process-row">
+    <div class="process-label">The Austin Parallel</div>
+    <div class="process-detail">The Austin Chronicle documented HPM consultant Tracy Richter's involvement in Austin ISD — where the community was given minimal time to respond, high-performing schools were targeted, and angry parents ultimately derailed the process. The Austin journalist who covered the story, tagged on social media by community members this week, confirmed the parallels are <em>"even more concerning"</em> in DeKalb's case.</div>
+  </div>
+</div>
+
+<div class="pull-quote reveal" style="margin-top:36px;">
+  <p>"You come into our town, you nuke our community, you throw our entire school and all of our children and families into absolute panic, and you give us two days to come up with and provide solutions."</p>
+  <cite>— Austin ISD parent, on HPM consultant Tracy Richter's process there · quoted in Austin Chronicle, shared in community chat</cite>
+</div>
+```
+
+  </section>
+
+  <!-- ── SECTION 3: RESEARCH ── -->
+
+  <section class="section-block reveal" id="research">
+    <div class="section-number">Section 03</div>
+    <h2 class="section-title">What the Research Actually Shows</h2>
+    <p class="section-intro">Five major peer-reviewed studies across three countries examined what happens when schools are consolidated. The findings directly contradict the district's "improved outcomes" claim — and point to serious risks for a top-ranked school like OGE.</p>
+
+```
+<div class="studies-grid reveal">
+  <div class="study-card" onclick="toggleCard(this)">
+    <span class="study-tag tag-negative">Negative Effect</span>
+    <div class="study-toggle">+</div>
+    <div class="study-title">Closures Drive Test Score Declines</div>
+    <div class="study-location">Denmark · Beuchert et al., 2018</div>
+    <div class="study-finding">Tracking individual students over four years, researchers found test scores declined with consolidation — and the negative effect was specifically driven by physical school closures. Mergers where buildings stayed open caused far less harm. This is the most directly relevant finding for OGE: if the building closes, scores at the receiving school decline too.
+      <br><br><a class="study-link" href="https://www.sciencedirect.com/science/article/abs/pii/S0272775717306155" target="_blank">↗ Read study</a>
+    </div>
+  </div>
+  <div class="study-card" onclick="toggleCard(this)">
+    <span class="study-tag tag-negative">Negative Effect</span>
+    <div class="study-toggle">+</div>
+    <div class="study-title">Post-Merger Scores Lower Than Pre-Merger</div>
+    <div class="study-location">Mississippi · 2014–2018</div>
+    <div class="study-finding">Seven rural districts merged into three. Standardized scores in both Language and Math were higher before consolidation than after. Researchers warned policymakers to "proceed cautiously before mandating future school consolidations." Rural and high-poverty contexts showed the steepest declines — relevant to South DeKalb concerns raised by the community.
+      <br><br><a class="study-link" href="https://www.schoolstatus.com/blog/closures-and-consolidation-impact" target="_blank">↗ Read analysis</a>
+    </div>
+  </div>
+  <div class="study-card" onclick="toggleCard(this)">
+    <span class="study-tag tag-neutral">Null Effect</span>
+    <div class="study-toggle">+</div>
+    <div class="study-title">No Academic Gains, No Cost Savings</div>
+    <div class="study-location">Arkansas · McGee, Mills & Goldstein, 2023</div>
+    <div class="study-finding">Using a rigorous regression discontinuity model on 59 districts forced to consolidate, researchers found null or small positive impacts on math and ELA — and found no evidence of economies of scale or reduced costs. This is the most methodologically rigorous U.S. study available. "Null" is not the same as "improved."
+      <br><br><a class="study-link" href="https://journals.sagepub.com/doi/abs/10.3102/01623737221133394" target="_blank">↗ Read study</a>
+    </div>
+  </div>
+  <div class="study-card" onclick="toggleCard(this)">
+    <span class="study-tag tag-mixed">Conditional Gains</span>
+    <div class="study-toggle">+</div>
+    <div class="study-title">Gains Only When Moving to a Stronger School</div>
+    <div class="study-location">Puerto Rico · Bobonis et al., 2022</div>
+    <div class="study-finding">The only study showing positive outcomes — but with a critical condition: students from underperforming schools who moved to significantly stronger schools gained ~0.40 SD after three years. Students from average or high-performing schools saw declines. OGE is a top-ranked school. Its students would be moving to lower-ranked neighbors — the exact scenario this study says produces declines.
+      <br><br><a class="study-link" href="https://www.economics.utoronto.ca/gustavo.bobonis/BSW_School_Consolidations_22-12.pdf" target="_blank">↗ Read paper</a>
+    </div>
+  </div>
+  <div class="study-card" onclick="toggleCard(this)">
+    <span class="study-tag tag-positive">Neutral / Equity+</span>
+    <div class="study-toggle">+</div>
+    <div class="study-title">No Harm — But No Gain Either</div>
+    <div class="study-location">North Carolina · 2023</div>
+    <div class="study-finding">Consolidation had no negative impact on outcomes and helped reduce racial isolation between schools — a genuine equity benefit. But this was an administrative merger, not a building closure scenario. And "no harm" is very different from "improved outcomes," which is what DeKalb's SAP claims.
+      <br><br><a class="study-link" href="https://www.sciencedirect.com/science/article/abs/pii/S0272775723000791" target="_blank">↗ Read study</a>
+    </div>
+  </div>
+</div>
+
+<div class="pull-quote reveal">
+  <p>"Despite this massive decrease in district count, little research exists to support the prevailing notion that consolidations result in increased economic efficiency, to say nothing of their academic impact on students."</p>
+  <cite>— Fordham Institute review, 2021</cite>
+</div>
+```
+
+  </section>
+
+  <!-- ── SECTION 5: ACTION ── -->
+
+  <section class="section-block reveal" id="action">
+    <div class="section-number">Section 04</div>
+    <h2 class="section-title">How to Take Action</h2>
+    <p class="section-intro">The board vote is April 20th. Here's what you can do right now — based on what's worked for other communities that stopped HPM-led closure plans.</p>
+
+```
+<div class="action-grid reveal">
+  </div>
+  <div class="action-card">
+    <div class="action-num">02</div>
+    <div class="action-title">Attend the Lakeside SAP Meeting</div>
+    <div class="action-desc">Fill the auditorium. The lesson from Fulton County parents who stopped closure plans: do not entertain closure as a possibility. No questions about "where will our kids go" — only challenges to the entire narrative.</div>
+    <div class="action-detail">📅 March 23, 6:00 PM<br>Lakeside High School<br>No advance registration required</div>
+  </div>
+  <div class="action-card">
+    <div class="action-num">03</div>
+    <div class="action-title">Wear the Shirt. Show Up Together.</div>
+    <div class="action-desc">T-shirts have been delivered to classrooms (March 20). Coordinate with the community group to wear OGE shirts at both the March 23 meeting and April 20 board meeting. Stand in solidarity during every speaker.</div>
+    <div class="action-detail">Strategy from Anna's recess fight success: collective visibility + Decaturish coverage = public pressure on board members.</div>
+  </div>
+  <div class="action-card">
+    <div class="action-num">04</div>
+    <div class="action-title">Connect With Other Threatened Schools</div>
+    <div class="action-desc">Vanderlyn Elementary in Dunwoody is facing the same fight. Parents at OGE and Vanderlyn are well-aligned. The broader strategy: help other schools make the same arguments to derail the entire SAP process.</div>
+    <div class="action-detail">Reach out via the Global/Political Outreach subgroup in the community WhatsApp.</div>
+  </div>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:18px; margin-top:40px;">Key Dates</h3>
+<div class="timeline reveal">
+  <div class="timeline-row done">
+    <div class="timeline-date">March 8</div>
+    <div class="timeline-event">Community survey deadline — nearly 2,800 responses submitted</div>
+  </div>
+  <div class="timeline-row done">
+    <div class="timeline-date">March 9</div>
+    <div class="timeline-event">Board meeting — community speakers appeared; speaking slots were available</div>
+  </div>
+  <div class="timeline-row done">
+    <div class="timeline-date">March 17</div>
+    <div class="timeline-event">Senator Kim Jackson town hall at OGUMC</div>
+  </div>
+  <div class="timeline-row upcoming">
+    <div class="timeline-date">TODAY Mar 20</div>
+    <div class="timeline-event">⚠ SAP Press Conference 10am — new Round 2 closure scenarios released. OGE remains on the list.</div>
+  </div>
+  <div class="timeline-row upcoming">
+    <div class="timeline-date">Mar 23 · 6pm</div>
+    <div class="timeline-event">🏫 Lakeside SAP Community Meeting — pack the auditorium</div>
+  </div>
+  <div class="timeline-row upcoming">
+    <div class="timeline-date">Apr 20 · 5:45pm</div>
+    <div class="timeline-event">🗳 Board of Education Meeting — April 20, 5:45 PM</div>
+  </div>
+</div>
+
+<div style="margin-top:36px; display:flex; gap:16px; flex-wrap:wrap;">
+  <a class="btn-secondary" href="https://www.dekalbschoolsga.org/divisions/access-and-opportunity/student-assignment/sap/" target="_blank">DeKalb SAP Official Page</a>
+</div>
+```
+
+  </section>
+
+</main>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+// Tab nav
+const tabs = document.querySelectorAll(’.nav-tab’);
+tabs.forEach(tab => {
+tab.addEventListener(‘click’, () => {
+tabs.forEach(t => t.classList.remove(‘active’));
+tab.classList.add(‘active’);
+const el = document.getElementById(tab.dataset.target);
+if (el) { const offset = document.getElementById(‘sectionNav’).offsetHeight + 16; window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: ‘smooth’ }); }
+});
+});
+const sections = [‘case’,‘process’,‘research’,‘action’].map(id => document.getElementById(id));
+window.addEventListener(‘scroll’, () => {
+const navH = document.getElementById(‘sectionNav’).offsetHeight;
+let active = 0;
+sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= navH + 80) active = i; });
+tabs.forEach((t, i) => t.classList.toggle(‘active’, i === active));
+}, { passive: true });
+
+// Study card toggle
+function toggleCard(el) {
+el.classList.toggle(‘expanded’);
+el.querySelector(’.study-toggle’).textContent = el.classList.contains(‘expanded’) ? ‘×’ : ‘+’;
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add(‘visible’); observer.unobserve(e.target); } });
+}, { threshold: 0.07, rootMargin: ‘0px 0px -40px 0px’ });
+document.querySelectorAll(’.reveal’).forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
